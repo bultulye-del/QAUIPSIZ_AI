@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Шрифт: Noto Sans — жұмсақ, тыныш, қазақ әріптерін толық қолдайды -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>QAUIPSIZ AI</title>
+<style>
+/* ===== 1. ТҮСТЕР (өзгерту оңай: тек осы жерде) ===== */
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f4f6f9;--card:#fff;--text:#14213d;--muted:#5b6678;--line:#e1e6ee;
+  --brand:#0079b8;--brand-soft:#e3f3fb;--accent:#0090d0;
+  --low:#1a8f4c;--low-bg:#e3f5ea;--mid:#b86e00;--mid-bg:#fff1d6;--high:#d62839;--high-bg:#fde6e8;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0e1420;--card:#172033;--text:#eef2f8;--muted:#9aa7bb;--line:#26324a;
+  --brand:#3ab4ee;--brand-soft:#10304a;--accent:#38bdf8;--low:#4cc47f;--low-bg:#16352a;--mid:#f0b04a;--mid-bg:#3a2e14;--high:#ff6b78;--high-bg:#401c22}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1420;--card:#172033;--text:#eef2f8;--muted:#9aa7bb;--line:#26324a;
+  --brand:#3ab4ee;--brand-soft:#10304a;--accent:#38bdf8;--low:#4cc47f;--low-bg:#16352a;--mid:#f0b04a;--mid-bg:#3a2e14;--high:#ff6b78;--high-bg:#401c22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans","Segoe UI",system-ui,Arial,sans-serif;font-size:20px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* ===== 2. ЖОҒАРҒЫ ЖОЛАҚ ===== */
+header{background:var(--card);border-bottom:3px solid var(--accent);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;cursor:pointer;border:0;background:none;color:var(--text);font-size:18px}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;font-style:normal}
+nav button{border:0;background:none;color:var(--muted);font-size:18px;font-weight:600;padding:10px 14px;border-radius:10px;cursor:pointer}
+nav button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+
+/* ===== 3. ЖАЛПЫ ЭЛЕМЕНТТЕР ===== */
+main{padding:40px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+h2{margin:0 0 16px;font-size:24px}
+.muted{color:var(--muted);font-weight:600}
+.btn{border:0;border-radius:14px;padding:18px 28px;font-size:20px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.btn.line{background:none;border:1px solid var(--line);color:var(--text)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;background:var(--bg);color:var(--text);resize:vertical}
+textarea:focus{outline:2px solid var(--brand)}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:700;font-size:17px}
+.low{background:var(--low-bg);color:var(--low)}.mid{background:var(--mid-bg);color:var(--mid)}.high{background:var(--high-bg);color:var(--high)}
+
+/* ===== 4. БАСТЫ БЕТ ===== */
+.hero{text-align:center;padding:40px 24px 44px;border-radius:24px;margin-bottom:28px;color:#fff;background:linear-gradient(135deg,#00527f 0%,#0079b8 55%,#1ba8e6 100%)}
+.hero h1{color:#fff}
+.emblem{display:flex;justify-content:center;margin-bottom:26px}
+.emblem img,.emblem svg{height:64px;max-width:100%;width:auto;border-radius:32px;background:#fff;padding:0}
+.emblem img{padding:8px 22px}
+.slogan{color:#bfe6ff;font-weight:700;font-size:26px;margin-bottom:16px}
+.hero p{max-width:720px;margin:0 auto;color:#fff;font-size:22px;font-weight:600;line-height:1.5}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.big{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:30px 22px;text-align:left;cursor:pointer;color:var(--text);font:inherit;transition:.15s}
+.big:hover{border-color:var(--brand);transform:translateY(-2px)}
+.big .ic{width:68px;height:68px;border-radius:18px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}.big b{display:block;font-size:26px;margin:12px 0 6px}.big span{color:var(--text);font-size:20px;font-weight:600;line-height:1.4}
+.demo{text-align:center;margin-top:28px}
+
+/* ===== 5. НӘТИЖЕ КАРТОЧКАСЫ ===== */
+.alert{border-left:6px solid var(--high)}
+.alert.mid{border-left-color:var(--mid)}.alert.low{border-left-color:var(--low)}
+.alert h2{display:flex;gap:10px;align-items:center}
+.field{margin:18px 0;font-weight:600}.field small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-size:16px;font-weight:700;margin-bottom:4px}
+ol{margin:6px 0 0;padding-left:22px}
+.report{font-family:inherit;line-height:1.7;font-size:19px;font-weight:500;white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:22px;margin:0}
+.preview{max-width:100%;max-height:300px;border-radius:14px;margin-top:16px}
+.toast{background:var(--low-bg);color:var(--low);padding:12px 16px;border-radius:12px;margin-top:16px;font-weight:600}
+
+/* ===== 6. ТАРИХ ===== */
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;color:var(--muted);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.table td{padding:16px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.scroll{overflow-x:auto}
+
+
+
+/* ===== ТІРКЕЛУ ЖӘНЕ ПАЙДАЛАНУШЫ ЖОЛАҒЫ ===== */
+.whobar{padding:8px 20px;font-size:16px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.whobar:empty{display:none}
+.whobar svg{color:var(--brand)}
+.link{border:0;background:none;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 4px}
+label{display:block;font-weight:700;margin-top:6px}
+.inp{width:100%;padding:16px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 16px}
+.inp:focus{outline:2px solid var(--brand)}
+.stsel{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:99px;padding:6px 10px;cursor:pointer}
+.st0{background:var(--brand-soft);color:var(--brand)}
+.st1{background:var(--line);color:var(--text)}
+.st2{background:var(--mid-bg);color:var(--mid)}
+.st3{background:var(--low-bg);color:var(--low)}
+/* ===== РӨЛДЕР: статус, фото-растау, терезе ===== */
+.stbadge{display:inline-block;font-weight:700;font-size:16px;border-radius:99px;padding:6px 14px}
+.photobtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:6px 12px;cursor:pointer;margin-left:6px}
+.plus{border:0;background:var(--low-bg);color:var(--low);font:inherit;font-weight:800;font-size:18px;letter-spacing:1px;border-radius:99px;padding:4px 12px;cursor:pointer;margin-left:6px}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.6);display:grid;place-items:center;padding:20px;z-index:20;overflow:auto}
+.mbox{background:var(--card);border-radius:18px;padding:26px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pgrid figure{margin:0}.pgrid img{width:100%;border-radius:12px;display:block}.pgrid figcaption{font-size:14px;color:var(--muted);font-weight:600;margin-top:4px}
+/* ===== ЕСЕП / ДАШБОРД ===== */
+.ns{display:none}
+.tb{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tb label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}
+.tb .inp{width:auto;margin:0;padding:12px 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.kpi small{display:block;color:var(--muted);font-weight:700;font-size:15px}
+.kpi b{display:block;font-size:42px;line-height:1.2}
+.kpi span{color:var(--muted);font-size:15px;font-weight:600}
+.kpi.red b{color:var(--high)}.kpi.green b{color:var(--low)}.kpi.blue b{color:var(--brand)}
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.charts .card{padding:22px}.charts h3{margin:0 0 16px;font-size:20px}.wide{grid-column:1/-1}
+.hb{margin-bottom:12px}
+.hbl{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:600}
+.hbt{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:4px}
+.hbf{height:100%;border-radius:99px;background:var(--brand)}
+.hbf.high{background:var(--high)}.hbf.mid{background:var(--mid)}.hbf.low{background:var(--low)}
+.hbf.s0{background:var(--brand)}.hbf.s1{background:#8a96a8}.hbf.s2{background:var(--mid)}.hbf.s3{background:var(--low)}
+.dn{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.lg2 div{display:flex;align-items:center;gap:8px;font-weight:600;margin:6px 0}
+.lg2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.vbars{display:flex;gap:12px;height:220px}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;font-weight:600}
+.vba{flex:1;width:100%;display:flex;align-items:flex-end}
+.vbf{width:100%;background:var(--brand);border-radius:10px 10px 0 0;min-height:3px}
+@media (max-width:760px){.nl{display:none}.ns{display:inline}.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.kpi b{font-size:34px}}
+@media print{header,.tb,.row,.btn{display:none!important}body{background:#fff}}
+.btn.wa{background:#1a9e55;color:#fff}
+.err{color:var(--high);font-weight:700;min-height:26px}
+
+/* ===== HSE ЭЛЕМЕНТТЕРІ (қауіпсіздік белгілері) ===== */
+.hero{position:relative;overflow:hidden}
+.hero>*:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;bottom:-18px;opacity:.14;color:#fff;z-index:0}
+.deco.l{left:18px}.deco.r{right:18px}
+.stripe{height:10px;margin:30px 0 22px;border-radius:6px;background:repeating-linear-gradient(45deg,#f7c600 0 14px,#22262e 14px 28px)}
+.safety{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.safe{background:var(--card);border:1px solid var(--line);border-top:4px solid #f7c600;border-radius:14px;padding:18px 10px;text-align:center;font-size:18px;font-weight:600;line-height:1.35}
+.safe svg{color:var(--brand);display:block;margin:0 auto 10px}
+.card h2{display:flex;align-items:center;gap:10px}
+.hi{display:inline-flex;color:var(--brand)}
+@media (max-width:760px){.big3{grid-template-columns:1fr}.safety{grid-template-columns:repeat(2,1fr)}.deco{display:none}.bar{height:58px}nav button{padding:8px 10px;font-size:16px}.logo span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <button class="logo" onclick="go('home')"><i>Q</i><span>QAUIPSIZ AI</span></button>
+  <nav><button id="n-home" onclick="go('home')">Басты бет</button><button id="n-history" onclick="go('history')"><span class="nl">Хабарламалар тарихы</span><span class="ns">Тарих</span></button><button id="n-dash" onclick="go('dash')">Есеп</button></nav>
+</div>
+  <div class="wrap whobar" id="who"></div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+/* =====================================================================
+   QAUIPSIZ AI — демонстрациялық MVP
+   Файл бөліктері:
+   1) ДЕРЕКТЕР   — қауіп түрлері мен тарих (mock/demo)
+   2) «AI»       — кілт сөздер бойынша қарапайым талдау (шын AI емес, демо)
+   3) КӨРІНІСТЕР — әр экранды сызатын функциялар
+   4) ӘРЕКЕТТЕР  — батырмалар басылғанда не болатыны
+   ===================================================================== */
+
+/* ---------- 1. ДЕРЕКТЕР ---------- */
+// Қауіп деңгейлері: белгі, түс класы, хабарламадағы мәтін
+const LEVELS = {
+  high:{label:'ЖОҒАРЫ', cls:'high', report:'Жоғары'},
+  mid: {label:'ОРТАША', cls:'mid',  report:'Орташа'},
+  low: {label:'ТӨМЕН',  cls:'low',  report:'Төмен'}
+};
+
+// Қауіп түрлері. Жаңа түр қосқыңыз келсе — осында жаңа блок жазыңыз.
+const HAZARDS = {
+  slip:{type:'Тайып құлау қаупі', level:'high', desc:'Жұмыс аймағында еденге сұйықтық төгілген.',
+    actions:['Қауіпті аймақты қоршау.','Төгілген сұйықтықты тазалау.','Жауапты қызметкерге хабарлау.'],
+    measure:'Қауіпті аймақты қоршау және төгілген сұйықтықты қауіпсіз түрде тазалау.'},
+  electric:{type:'Электр қауіпсіздігі', level:'mid', desc:'Электр сымы немесе жабдығы зақымдалған болуы мүмкін.',
+    actions:['Жабдықты токтан ажырату.','Аймаққа бөтен адамды жібермеу.','Электр қызметіне хабарлау.'],
+    measure:'Жабдықты токтан ажырату және электр қызметінің тексеруін күту.'},
+  blocked:{type:'Өту жолының бөгелуі', level:'mid', desc:'Эвакуациялық немесе жұмыс өту жолында бөгде заттар тұр.',
+    actions:['Өту жолын босату.','Заттарды арнайы орынға орналастыру.','Жауапты қызметкерге хабарлау.'],
+    measure:'Өту жолын дереу босату және заттарды белгіленген сақтау орнына ауыстыру.'},
+  fire:{type:'Өрт қаупі', level:'high', desc:'Түтін, ұшқын немесе жанғыш материал байқалды.',
+    actions:['Аймақты дереу тастап шығу.','Өрт сигналын беру / 112-ге қоңырау шалу.','Өрт сөндіргішті тек қауіпсіз болса қолдану.'],
+    measure:'Адамдарды эвакуациялау және өрт қызметіне дереу хабарлау.'},
+  other:{type:'Жалпы қауіпсіздік ескертуі', level:'low', desc:'Жұмыс орнында қауіпсіздікті тексеруді қажет ететін жағдай.',
+    actions:['Жағдайды бақылауда ұстау.','Жетекшіге хабарлау.','Тексеру нәтижесін тіркеу.'],
+    measure:'Жағдайды HSE маманына жеткізу және қосымша тексеру жүргізу.'}
+};
+
+// Кілт сөздер: мәтіннен қай қауіп екенін анықтау үшін
+const KEYWORDS = [
+  ['fire',['өрт','түтін','жалын','ұшқын','жанғыш']],
+  ['electric',['электр','сым','ток','розетка','қысқа тұйықталу']],
+  ['blocked',['өту жол','жол бөгел','бөгел','қораптар','паллет','шығу жолы','эвакуация']],
+  ['slip',['май','төгіл','су ','ылғал','еден','тайғақ','сұйықтық']]
+];
+
+// Демо тарих (3 жазба)
+const DEMO_HISTORY = [
+  {date:'12.11.2026', cat:'Тайып құлау қаупі',   level:'high', status:'Өңделуде'},
+  {date:'10.11.2026', cat:'Электр қауіпсіздігі', level:'mid',  status:'Жабылды'},
+  {date:'07.11.2026', cat:'Өту жолының бөгелуі', level:'mid',  status:'Жаңа'}
+];
+// ФИЛИАЛДАР ТІЗІМІ. Әр бөлімше үшін: name — атауы, hse — HSE жауапты тұлғаның аты-жөні,
+// phone — WhatsApp нөмірі (мысалы '+77011234567'). Нөмір бос болса, хабарлама алушысы қолмен таңдалады.
+const BRANCHES = [
+  {name:'Цифрлық бизнес жөніндегі дивизион',       hse:'Сақатов Алмат', phone:'+77014323444'},
+  {name:'Корпоративтік бизнес жөніндегі дивизион', hse:'Отрадных Владимир Михалович', phone:'+77014323444'},
+  {name:'Бөлшек бизнес жөніндегі дивизион',        hse:'Момбекбаев Даулет', phone:'+77014323444'},
+  {name:'«Телеком Жинақтау» дирекциясы',           hse:'Расулов Тимур', phone:'+77014323444'},
+  {name:'Жобаларды басқару дирекциясы',            hse:'Садыров Жанат', phone:'+77014323444'},
+  {name:'Корпоративтік университет',               hse:'Алмас Азамат', phone:'+77014323444'},
+  {name:'«Желі» дивизионы бірлестігі',             hse:'Маратов Омар', phone:'+77014323444'},
+  {name:'Сервистік фабрика',                       hse:'Мергенбаев Ерлан', phone:'+77014323444'},
+  {name:'Орталық аппарат',                         hse:'Толымбек Мырзабек', phone:'+77014323444'}
+];
+const DEMO_TEXT = 'Жұмыс орнында еденге май төгілген, өту жолында тайғақ болып тұр.';
+
+/* ---------- Күй (қолданба «жадысы») ---------- */
+let S = {view:'home', mode:null, text:'', photoUrl:null, hazard:null, report:false, saved:false, listening:false, busy:false, demoData:true, dashBranch:'', proof:null, msg:''};
+let history = loadHistory();
+let user = loadUser(); // тіркелген қызметкер (null болса — тіркелу беті ашылады)
+
+function loadHistory(){ // браузерде сақталған тарихты оқу; сәтсіз болса — демо
+  try{ const r = localStorage.getItem('qauipsiz_history'); if(r) return JSON.parse(r); }catch(e){}
+  return DEMO_HISTORY.slice();
+}
+function loadUser(){ try{ const r = localStorage.getItem('qauipsiz_user'); if(r){ const u = JSON.parse(r); u.role = u.role || 'user'; return u; } }catch(e){} return null; }
+function saveHistory(){ try{ localStorage.setItem('qauipsiz_history', JSON.stringify(history)); }catch(e){} }
+
+/* ---------- 2. «AI» ТАЛДАУЫ (демо) ---------- */
+function analyze(text){
+  const t = (text||'').toLowerCase() + ' ';
+  for(const [key,words] of KEYWORDS){ if(words.some(w=>t.includes(w))) return HAZARDS[key]; }
+  return text && text.trim() ? HAZARDS.other : HAZARDS.slip; // фото/бос мәтін → демо нәтиже
+}
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const todayStr = () => new Date().toLocaleDateString('ru-RU').replace(/\//g,'.');
+
+/* ---------- HSE ИКОНКАЛАРЫ ----------
+   Қарапайым SVG сызбалары. Жаңа икон қосу үшін ICONS ішіне жаңа жол жазыңыз. */
+const ICONS = {
+  helmet:'<path d="M8 32a16 16 0 0 1 32 0"/><path d="M5 32h38v5H5z"/><path d="M24 16v16"/>',
+  shield:'<path d="M24 6l14 5v11c0 9-6 15-14 19-8-4-14-10-14-19V11z"/><path d="M18 24l5 5 8-9"/>',
+  warning:'<path d="M24 7l18 31H6z"/><path d="M24 19v10"/><circle cx="24" cy="34" r="1.2" fill="currentColor"/>',
+  goggles:'<rect x="6" y="18" width="15" height="13" rx="5"/><rect x="27" y="18" width="15" height="13" rx="5"/><path d="M21 24h6M6 24H3M45 24h-3"/>',
+  extinguisher:'<rect x="15" y="19" width="18" height="23" rx="4"/><path d="M24 19v-7h9l6 6v8"/><path d="M19 12h5"/>',
+  camera:'<rect x="5" y="14" width="38" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5"/>',
+  mic:'<rect x="18" y="5" width="12" height="21" rx="6"/><path d="M12 23a12 12 0 0 0 24 0M24 35v7M17 42h14"/>',
+  clipboard:'<rect x="10" y="9" width="28" height="33" rx="4"/><path d="M18 9V6h12v3M17 22h14M17 29h14M17 36h8"/>'
+};
+const ic = (n, s=40) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+// Басты беттегі қауіпсіздік жолағы: [икон, жазу]
+const SAFETY = [['helmet','Дулыға тағыңыз'],['goggles','Көзді қорғаңыз'],['warning','Қауіпті байқасаңыз — хабарлаңыз'],['extinguisher','Өрт қауіпсіздігі'],['shield','Қауіпсіздік — бірінші орында']];
+
+/* ---------- ЭМБЛЕМА ----------
+   Ресми логотип (PNG) осы жерге base64 түрінде енгізілген.
+   Ауыстырғыңыз келсе — src ішіндегі data:image/png... мәтінін жаңа логотипке ауыстырыңыз. */
+const EMBLEM_SVG = '<svg viewBox="0 0 260 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Қазақтелеком"><rect width="260" height="64" rx="32" fill="#fff"/><circle cx="34" cy="32" r="15" fill="none" stroke="#005bbb" stroke-width="6"/><path d="M34 17a15 15 0 0 1 15 15" fill="none" stroke="#00a3e0" stroke-width="6" stroke-linecap="round"/><text x="62" y="40" font-family="Noto Sans,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#005bbb">Қазақтелеком</text></svg>';
+function emblem(){ return `<div class="emblem"><img src="data:image/png;base64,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" alt="Қазақтелеком" onerror="this.outerHTML=EMBLEM_SVG"></div>`; }
+
+/* ---------- 3. КӨРІНІСТЕР ---------- */
+/* Баннер (слоган, атау). withLogo=true — Қазақтелеком логотипімен (тіркелу беті), false — тек жоба атауы (басты бет) */
+function heroHtml(withLogo){ return `<section class="hero">
+    <div class="deco l">${ic('helmet',150)}</div><div class="deco r">${ic('shield',150)}</div>
+    ${withLogo ? emblem() : ''}
+    <div class="slogan">«Қауіпсіздік — өз тіліңнен басталады»</div>
+    <h1>QAUIPSIZ AI</h1>
+    <p>Өндірістегі қауіпті жағдайларды анықтауға және қауіпсіздік туралы хабарлауға көмектесетін AI көмекші.</p>
+  </section>`; }
+
+function viewHome(){ return `
+  ${heroHtml(false)}
+  <section class="big3">
+    <button class="big" onclick="start('photo')"><div class="ic">${ic('camera',36)}</div><b>ФОТО</b><span>Қауіпті жағдайды суретке түсіру</span></button>
+    <button class="big" onclick="start('voice')"><div class="ic">${ic('mic',36)}</div><b>ДАУЫС</b><span>Қауіпті жағдайды қазақша айту</span></button>
+    <button class="big" onclick="start('text')"><div class="ic">${ic('clipboard',36)}</div><b>МӘТІН</b><span>Қауіпті жағдайды сипаттау</span></button>
+  </section>
+  <div class="stripe"></div>
+  <section class="safety">${SAFETY.map(([i,t])=>`<div class="safe">${ic(i,40)}${t}</div>`).join('')}</section>
+  <div class="demo"><button class="btn line" onclick="runDemo()">▶ Демо режимін іске қосу</button></div>`; }
+
+function viewInput(){
+  const m = S.mode;
+  const title = {photo:`<span class="hi">${ic('camera',30)}</span>Фото`, voice:`<span class="hi">${ic('mic',30)}</span>Дауыс`, text:`<span class="hi">${ic('clipboard',30)}</span>Мәтін`}[m];
+  let extra = '';
+  if(m==='photo') extra = `
+    <input type="file" id="file" accept="image/*" capture="environment" onchange="onPhoto(this)">
+    ${S.photoUrl ? `<img class="preview" src="${S.photoUrl}" alt="Жүктелген фото">` : ''}
+    <p class="muted">Фотоны жүктеңіз, қаласаңыз төменге қысқаша сипаттама жазыңыз.</p>`;
+  if(m==='voice') extra = `
+    <div class="row" style="margin-top:0"><button class="btn ${S.listening?'':'ghost'}" onclick="toggleVoice()">${S.listening?'⏹ Тоқтату':'🎤 Сөйлеуді бастау'}</button>
+    <button class="btn line" onclick="S.text=DEMO_TEXT;render()">Демо мәтінді қою</button></div>
+    <p class="muted" id="voiceMsg">${S.listening?'Тыңдап тұрмын… қазақша сөйлеңіз.':'Дауыс тануды қолдау браузерге байланысты (Chrome ұсынылады).'}</p>`;
+  return `<div class="card"><h2>${title}</h2>${extra}
+    <textarea id="txt" placeholder="Мысалы: жұмыс орнында еденге май төгілген..." oninput="S.text=this.value">${esc(S.text)}</textarea>
+    <div class="row"><button class="btn" onclick="doAnalyze()">${S.busy?'Талдануда…':'AI арқылы талдау'}</button>
+    <button class="btn line" onclick="go('home')">Артқа</button></div></div>`;
+}
+
+function viewResult(){
+  const h = S.hazard, L = LEVELS[h.level];
+  const card = `<div class="card alert ${L.cls}">
+    <h2>⚠️ ЫҚТИМАЛ ҚАУІП АНЫҚТАЛДЫ</h2>
+    <div class="field"><small>Қауіп түрі</small><b>${h.type}</b></div>
+    <div class="field"><small>Қауіп деңгейі</small><span class="badge ${L.cls}">${L.label}</span></div>
+    <div class="field"><small>Сипаттамасы</small>${h.desc}</div>
+    <div class="field"><small>Ұсынылатын әрекеттер</small><ol>${h.actions.map(a=>`<li>${a.replace(/\.$/,'')}.</li>`).join('')}</ol></div>
+    ${S.report?'':`<div class="row"><button class="btn" onclick="makeReport()">HSE хабарламасын жасау</button></div>`}
+  </div>`;
+  const rep = !S.report ? '' : `<div class="card" style="margin-top:20px">
+    <pre class="report">${esc(reportText(h))}</pre>
+    ${waBlock()}
+    ${S.saved ? `<div class="toast">✓ Хабарлама сақталды</div><div class="row"><button class="btn" onclick="go('history')">Тарихты ашу</button><button class="btn line" onclick="go('home')">Жаңа хабарлама</button></div>`
+              : `<div class="row"><button class="btn" onclick="saveReport()">Хабарламаны сақтау</button></div>`}
+  </div>`;
+  return card + rep;
+}
+
+/* ---------- СТАТУСТАР (демо) ----------
+   Нақты жүйеде статусты тек HSE жауапты өзгертеді. Мұнда — көрсету үшін имитация:
+   тізімнен таңдасаңыз, статус өзгеріп, осы құрылғыда сақталады. */
+const STATUSES = ['Жаңа','Қабылданды','Өңделуде','Жабылды'];
+/* ---------- РӨЛДЕР ЖӘНЕ СТАТУС ----------
+   Қызметкер мен бастық статусты тек КӨРЕДІ. Статусты тек HSE маманы өзгертеді және
+   орындалған жұмыстың фотосын қосады. Бұл — демо: нақты жүйеде рөлді сервер тексереді. */
+const ROLES = {user:'Қызметкер', manager:'Бастық', hse:'HSE маманы'};
+const isHSE = () => !!user && user.role === 'hse';
+const canDash = () => !!user && user.role !== 'user'; // есеп (дашборд): бастық пен HSE үшін
+function plusBadge(r,i){ // «+» белгісі: орындалған жұмыс фотосы қосылған (әр фото = бір «+»)
+  const n = (r.photos||[]).length; if(!n) return '';
+  return `<button class="plus" onclick="S.proof=${i};render()" title="Орындалған жұмыс фотосы">${n<=5 ? '+'.repeat(n) : '+'+n}</button>`;
+}
+function statusCell(r,i){
+  const k = Math.max(0, STATUSES.indexOf(r.status));
+  if(!isHSE()) return `<span class="stbadge st${k}">${esc(STATUSES[k])}</span> ${plusBadge(r,i)}`;
+  return `<select class="stsel st${k}" onchange="setStatus(${i},this.value)" aria-label="Статус">${STATUSES.map(s=>`<option ${s===STATUSES[k]?'selected':''}>${s}</option>`).join('')}</select>
+    <label class="photobtn" title="Орындалған жұмыс фотосын қосу">${ic('camera',18)} Фото<input type="file" accept="image/*" capture="environment" hidden onchange="addProof(${i},this)"></label> ${plusBadge(r,i)}`;
+}
+function setStatus(i,v){
+  if(!isHSE()) return;
+  if(v==='Жабылды' && !(history[i].photos||[]).length){ S.msg = 'Статусты «Жабылды» деп жабу үшін алдымен орындалған жұмыс фотосын қосыңыз.'; render(); return; }
+  S.msg = ''; history[i].status = v; history[i].statusBy = fullName(); saveHistory(); render();
+}
+function addProof(i,inp){
+  const f = inp.files[0]; if(!f || !isHSE()) return;
+  const img = new Image();
+  img.onload = () => { // фотоны ~800 px-ке дейін кішірейтеміз, сонда құрылғы жады толмайды
+    const k = Math.min(1, 800/Math.max(img.width,img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    (history[i].photos = history[i].photos || []).push({src:c.toDataURL('image/jpeg',0.7), by:fullName(), at:todayStr()});
+    S.msg = '';
+    try{ localStorage.setItem('qauipsiz_history', JSON.stringify(history)); }catch(e){ history[i].photos.pop(); S.msg = 'Фото сақталмады: құрылғы жады толы.'; }
+    URL.revokeObjectURL(img.src); render();
+  };
+  img.src = URL.createObjectURL(f);
+}
+function proofModal(){ // фотоларды қарау терезесі (барлық рөл көре алады)
+  if(S.proof==null || !history[S.proof]) return '';
+  const r = history[S.proof], ph = r.photos||[];
+  return `<div class="modal" onclick="S.proof=null;render()"><div class="mbox" onclick="event.stopPropagation()">
+    <h2>Орындалған жұмыс фотосы</h2><p class="muted">${esc(r.cat)} · ${esc(r.date)}${r.statusBy ? ' · Статусты өзгерткен: '+esc(r.statusBy) : ''}</p>
+    <div class="pgrid">${ph.map(p=>`<figure><img src="${p.src}" alt="Орындалған жұмыс фотосы"><figcaption>${esc(p.by)} · ${esc(p.at)}</figcaption></figure>`).join('')}</div>
+    <div class="row"><button class="btn" onclick="S.proof=null;render()">Жабу</button></div></div></div>`;
+}
+
+/* ---------- ЕСЕП (ДАШБОРД) ----------
+   Деректер «Хабарламалар тарихынан» алынады. Диаграммалар кітапханасыз, қарапайым HTML/SVG-пен сызылады.
+   Тарихта жазба аз болғандықтан, көрсету үшін DASH_DEMO (демо деректер) қосуға болады. */
+const MONTHS = ['Қаң','Ақп','Нау','Сәу','Мам','Мау','Шіл','Там','Қыр','Қаз','Қар','Жел'];
+const DASH_DEMO = (() => { // тұрақты «кездейсоқ» демо деректер (әр ашқанда бірдей)
+  let x = 7; const r = n => { x = (x*1103515245 + 12345) % 2147483648; return x % n; };
+  const cats = [['Тайып құлау қаупі','high'],['Электр қауіпсіздігі','mid'],['Өту жолының бөгелуі','mid'],['Өрт қаупі','high'],['Жалпы қауіпсіздік ескертуі','low']];
+  const out = [];
+  for(let i=0;i<40;i++){
+    const c = cats[r(5)], m = 6 + r(6), d = 1 + r(m===11 ? 16 : 28), q = r(10);
+    out.push({date:`${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.2026`, cat:c[0], level:c[1],
+      status: q<2 ? STATUSES[0] : q<4 ? STATUSES[1] : q<6 ? STATUSES[2] : STATUSES[3], branch:BRANCHES[r(BRANCHES.length)].name});
+  }
+  return out;
+})();
+const pct = (n,t) => t ? Math.round(n/t*100) : 0;
+function countBy(arr, keyFn){ const m = {}; arr.forEach(r => { const k = keyFn(r); if(k) m[k] = (m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function hbars(items, clsFn){ // көлденең жолақтар: items = [[атауы, саны]]
+  const max = Math.max(1, ...items.map(i=>i[1]));
+  return items.length ? items.map(([l,v]) => `<div class="hb"><div class="hbl"><span>${esc(l)}</span><b>${v}</b></div><div class="hbt"><div class="hbf ${clsFn?clsFn(l):''}" style="width:${Math.round(v/max*100)}%"></div></div></div>`).join('') : '<p class="muted">Деректер жоқ</p>';
+}
+function donut(levels){ // дөңгелек диаграмма: levels = [['high',n],['mid',n],['low',n]]
+  const sum = levels.reduce((a,b)=>a+b[1],0), total = sum || 1, R = 54, C = 2*Math.PI*R; let off = 0;
+  const arcs = levels.map(([k,n]) => { const len = n/total*C; const el = `<circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--${k})" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += len; return el; }).join('');
+  return `<svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="Қауіп деңгейлері"><circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="22"/>${arcs}<text x="70" y="77" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${sum}</text></svg>`;
+}
+function viewDash(){
+  const all = history.concat(S.demoData ? DASH_DEMO : []);
+  const data = all.filter(r => !S.dashBranch || r.branch === S.dashBranch);
+  const n = data.length, high = data.filter(r=>r.level==='high').length, closed = data.filter(r=>r.status==='Жабылды').length;
+  const lvl = ['high','mid','low'].map(k => [k, data.filter(r=>r.level===k).length]);
+  const typeLevel = {}; Object.values(HAZARDS).forEach(h => typeLevel[h.type] = h.level);
+  const ym = r => { const [d,m,y] = r.date.split('.'); return y+'-'+m; };
+  const keys = [...new Set(data.map(ym))].sort().slice(-6);
+  const tv = keys.map(k => data.filter(r => ym(r)===k).length), tmax = Math.max(1, ...tv);
+  const trend = keys.length ? `<div class="vbars">${keys.map((k,i) => `<div class="vb"><b>${tv[i]}</b><div class="vba"><div class="vbf" style="height:${Math.round(tv[i]/tmax*100)}%"></div></div><span>${MONTHS[+k.slice(5)-1]}</span></div>`).join('')}</div>` : '<p class="muted">Деректер жоқ</p>';
+  const opts = BRANCHES.map(b => `<option value="${esc(b.name)}" ${b.name===S.dashBranch?'selected':''}>${esc(b.name)}</option>`).join('');
+  return `<div class="card" style="margin-bottom:20px"><h2>${ic('shield',30)} Есеп — дашборд</h2>
+    <p class="muted" style="margin:0 0 16px">Қауіпті жағдайлар бойынша жиынтық көрсеткіштер.</p>
+    <div class="tb">
+      <select class="inp" onchange="S.dashBranch=this.value;render()" aria-label="Бөлімше"><option value="">Барлық бөлімшелер</option>${opts}</select>
+      <label><input type="checkbox" ${S.demoData?'checked':''} onchange="S.demoData=this.checked;render()"> Демо деректерді қосу</label>
+      <button class="btn ghost" onclick="window.print()">Есепті басып шығару</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi blue"><small>Барлық хабарлама</small><b>${n}</b><span>таңдалған кезеңде</span></div>
+      <div class="kpi red"><small>Жоғары қауіп</small><b>${high}</b><span>${pct(high,n)}% хабарламадан</span></div>
+      <div class="kpi"><small>Ашық (жабылмаған)</small><b>${n-closed}</b><span>назар аудару керек</span></div>
+      <div class="kpi green"><small>Жабылу көрсеткіші</small><b>${pct(closed,n)}%</b><span>${closed} хабарлама жабылды</span></div>
+    </div>
+    <div class="charts">
+      <div class="card wide"><h3>Айлар бойынша динамика</h3>${trend}</div>
+      <div class="card"><h3>Қауіп деңгейі бойынша</h3><div class="dn">${donut(lvl)}<div class="lg2">
+        <div><i style="background:var(--high)"></i>Жоғары — ${lvl[0][1]}</div><div><i style="background:var(--mid)"></i>Орташа — ${lvl[1][1]}</div><div><i style="background:var(--low)"></i>Төмен — ${lvl[2][1]}</div></div></div></div>
+      <div class="card"><h3>Статус бойынша</h3>${hbars(STATUSES.map(s => [s, data.filter(r=>r.status===s).length]), l => 's'+STATUSES.indexOf(l))}</div>
+      <div class="card"><h3>Қауіп түрлері бойынша</h3>${hbars(countBy(data, r=>r.cat), l => typeLevel[l]||'')}</div>
+      <div class="card"><h3>Бөлімшелер бойынша</h3>${hbars(countBy(data, r=>r.branch).slice(0,9))}</div>
+    </div>
+    <p class="muted" style="margin-top:18px">Есеп осы құрылғыда сақталған хабарламалар негізінде есептеледі.${S.demoData ? ' Көрсету үшін демо деректер қосылған.' : ''}</p>
+  </div>`;
+}
+
+function viewHistory(){
+  const rows = history.map((r,i)=>`<tr><td>${esc(r.date)}</td><td><b>${esc(r.cat)}</b></td>
+    <td><span class="badge ${LEVELS[r.level].cls}">${LEVELS[r.level].report}</span></td><td>${statusCell(r,i)}</td><td>${r.branch ? esc(r.branch)+'<br><small class="muted">'+esc(r.by||'')+'</small>' : '—'}</td></tr>`).join('');
+  return `<div class="card"><h2>Хабарламалар тарихы</h2><div class="scroll"><table class="table">
+    <tr><th>Күні</th><th>Санаты</th><th>Қауіп деңгейі</th><th>Статусы</th><th>Филиал / Қызметкер</th></tr>${rows}</table></div>
+    ${S.msg ? `<p class="err">${esc(S.msg)}</p>` : ''}<p class="muted">${isHSE() ? 'HSE маманы ретінде статусты өзгертіп, «Фото» батырмасымен орындалған жұмыс фотосын қоса аласыз. «Жабылды» статусы үшін кемінде 1 фото қажет. «+» белгісі — фото қосылғанын білдіреді, басып қарауға болады.' : 'Статусты тек HSE маманы өзгертеді. «+» белгісі — орындалған жұмыстың фотосы қосылғанын білдіреді.'}</p>${proofModal()}
+    <div class="row"><button class="btn" onclick="go('home')">+ Жаңа хабарлама</button></div></div>`;
+}
+
+/* ---------- ТІРКЕЛУ ----------
+   Алғаш ашқанда қызметкер филиал мен аты-жөнін енгізеді. Деректер тек осы құрылғыда
+   (браузер жадында) сақталады. Бұл — толық авторизация емес, демо үшін жеткілікті. */
+function viewRegister(){
+  const u = user || {branch:'',role:'',last:'',first:'',middle:''};
+  const opts = BRANCHES.map(b=>`<option value="${esc(b.name)}" ${b.name===u.branch?'selected':''}>${esc(b.name)}</option>`).join('');
+  return `${heroHtml(true)}
+  <div class="card" style="max-width:640px;margin:0 auto">
+    <h2>${ic('shield',32)} Тіркелу</h2>
+    <p class="muted">Жүйеге кіру үшін филиалыңызды таңдап, аты-жөніңізді енгізіңіз.</p>
+    <label for="r-branch">Филиал *</label>
+    <select id="r-branch" class="inp"><option value="">Филиалды таңдаңыз</option>${opts}</select>
+    <label for="r-role">Рөл *</label>
+    <select id="r-role" class="inp"><option value="">Рөлді таңдаңыз</option>${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===u.role?'selected':''}>${v}</option>`).join('')}</select>
+    <label for="r-last">Тегі *</label><input id="r-last" class="inp" value="${esc(u.last)}" autocomplete="family-name">
+    <label for="r-first">Аты *</label><input id="r-first" class="inp" value="${esc(u.first)}" autocomplete="given-name">
+    <label for="r-middle">Әкесінің аты</label><input id="r-middle" class="inp" value="${esc(u.middle)}">
+    <div class="err" id="r-err"></div>
+    <div class="row" style="margin-top:0"><button class="btn" onclick="register()">Жүйеге кіру</button>${user?`<button class="btn line" onclick="go('home')">Бас тарту</button>`:''}</div>
+  </div>`;
+}
+function register(){
+  const g = id => document.getElementById(id).value.trim();
+  const u = {branch:g('r-branch'), role:g('r-role'), last:g('r-last'), first:g('r-first'), middle:g('r-middle')};
+  if(!u.branch || !u.role || !u.last || !u.first){ document.getElementById('r-err').textContent = 'Филиал мен рөлді таңдап, тегі мен атын енгізіңіз.'; return; }
+  user = u; try{ localStorage.setItem('qauipsiz_user', JSON.stringify(u)); }catch(e){}
+  go('home');
+}
+/* Жүйеден шығу: тек пайдаланушы деректерін өшіреді, хабарламалар тарихы қалады */
+function logout(){
+  if(!confirm('Жүйеден шығасыз ба?')) return;
+  try{ localStorage.removeItem('qauipsiz_user'); }catch(e){}
+  user = null; S.view = 'register'; render();
+}
+const fullName = () => [user.last, user.first, user.middle].filter(Boolean).join(' ');
+const shortName = () => `${user.last} ${user.first[0]}.${user.middle ? user.middle[0]+'.' : ''}`;
+
+/* Экранды қайта сызу */
+function render(){
+  // Тіркелмеген болса — әрқашан тіркелу беті ашылады
+  let v = (!user || S.view==='register') ? 'register' : S.view;
+  if(v==='dash' && !canDash()) v = 'home'; // қарапайым қызметкерге есеп жабық
+  document.getElementById('app').innerHTML = v==='register'?viewRegister() : v==='home'?viewHome() : v==='input'?viewInput() : v==='result'?viewResult() : v==='dash'?viewDash() : viewHistory();
+  document.querySelector('nav').style.display = user ? '' : 'none';
+  document.getElementById('n-dash').style.display = canDash() ? '' : 'none';
+  document.getElementById('n-home').className = (v==='history'||v==='register'||v==='dash')?'':'on';
+  document.getElementById('n-history').className = v==='history'?'on':'';
+  document.getElementById('n-dash').className = v==='dash'?'on':'';
+  document.getElementById('who').innerHTML = user ? `${ic('shield',20)}<b>${esc(shortName())}</b> · ${esc(user.branch)} · ${esc(ROLES[user.role]||'')} <button class="link" onclick="logout()">Шығу</button>` : '';
+}
+
+/* ---------- 4. ӘРЕКЕТТЕР ---------- */
+function go(view){ if(view==='home'){ stopVoice(); S={...S,view:'home',mode:null,text:'',photoUrl:null,hazard:null,report:false,saved:false,busy:false}; } else S.view=view; render(); window.scrollTo(0,0); }
+function start(mode){ S={...S,view:'input',mode,text:'',photoUrl:null,hazard:null,report:false,saved:false}; render(); }
+function onPhoto(inp){ const f = inp.files[0]; if(f){ S.photoUrl = URL.createObjectURL(f); render(); } }
+
+function doAnalyze(after){ // «AI ойланып жатыр» әсері үшін қысқа кідіріс
+  if(S.busy) return; S.busy = true; render();
+  setTimeout(()=>{ S.hazard = analyze(S.text); S.view='result'; S.busy=false; S.report=false; S.saved=false; render(); if(after) after(); }, 900);
+}
+/* ---------- HSE ХАБАРЛАМАСЫ ЖӘНЕ WHATSAPP ----------
+   Хабарлама мәтіні бір функцияда жасалады: экранда да, WhatsApp-қа да бірдей кетеді.
+   WhatsApp wa.me сілтемесі арқылы ашылады: мәтін дайын, тек «Жіберу» батырмасын басу керек. */
+function reportText(h){
+  const L = LEVELS[h.level];
+  const own = (S.text||'').trim() ? `\n\nҚызметкердің сипаттамасы:\n${S.text.trim()}` : '';
+  return `ҚАУІПТІ ЖАҒДАЙ ТУРАЛЫ ХАБАРЛАМА\n\nҚауіп түрі:\n${h.type}\n\nҚауіп деңгейі:\n${L.report}\n\nСипаттамасы:\n${h.desc}${own}\n\nҰсынылатын шаралар:\n${h.measure}\n\nСтатус:\nЖаңа хабарлама\n\nФилиал:\n${user.branch}\n\nХабарлаған қызметкер:\n${fullName()}`;
+}
+function hseContact(){
+  const b = BRANCHES.find(x=>x.name===user.branch) || {};
+  const phone = String(b.phone||'').replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7'); // 8701... -> 7701...
+  return {name:b.hse||'', phone};
+}
+function sendWA(){
+  const c = hseContact();
+  const url = (c.phone ? 'https://wa.me/'+c.phone : 'https://wa.me/') + '?text=' + encodeURIComponent(reportText(S.hazard));
+  window.open(url, '_blank', 'noopener');
+}
+function waBlock(){
+  const c = hseContact();
+  const info = c.phone
+    ? `<p><b>HSE жауапты:</b> ${esc(c.name)} · WhatsApp: +${c.phone}</p>`
+    : `<p class="muted">Бұл бөлімшенің HSE жауапты нөмірі әлі енгізілмеген. WhatsApp ашылғанда алушыны өзіңіз таңдайсыз.</p>`;
+  return `${info}<div class="row" style="margin-top:8px"><button class="btn wa" onclick="sendWA()">WhatsApp арқылы HSE-ге жіберу</button></div>`;
+}
+// Хабарлама жасалғанда WhatsApp өздігінен ашылмайды: ол тек жасыл «WhatsApp арқылы HSE-ге жіберу» батырмасын басқанда ашылады.
+function makeReport(){ S.report = true; render(); }
+
+function saveReport(){
+  history.unshift({date:todayStr(), cat:S.hazard.type, level:S.hazard.level, status:'Жаңа', branch:user.branch, by:fullName()});
+  saveHistory(); S.saved = true; render();
+}
+
+/* Дауыс: браузердің Web Speech API-і (қазақша) */
+let rec = null;
+function toggleVoice(){ S.listening ? stopVoice(true) : startVoice(); }
+function startVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('voiceMsg').textContent = 'Бұл браузер дауыс танымайды. «Демо мәтінді қою» батырмасын қолданыңыз.'; return; }
+  rec = new SR(); rec.lang = 'kk-KZ'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => { S.text = Array.from(e.results).map(r=>r[0].transcript).join(' '); const t=document.getElementById('txt'); if(t) t.value=S.text; };
+  rec.onerror = () => { stopVoice(true); const m=document.getElementById('voiceMsg'); if(m) m.textContent='Микрофонға рұқсат берілмеді немесе қате шықты. Демо мәтінді қолданып көріңіз.'; };
+  rec.onend = () => { if(S.listening) stopVoice(true); };
+  S.listening = true; rec.start(); render();
+}
+function stopVoice(redraw){ S.listening = false; try{ rec && rec.stop(); }catch(e){} rec = null; if(redraw) render(); }
+
+/* Демо режимі: бәрін автоматты түрде көрсетеді */
+function runDemo(){
+  start('text'); let i = 0;
+  const t = setInterval(()=>{
+    i += 2; S.text = DEMO_TEXT.slice(0,i); const el = document.getElementById('txt'); if(el) el.value = S.text;
+    if(i >= DEMO_TEXT.length){ clearInterval(t); S.text = DEMO_TEXT;
+      setTimeout(()=>doAnalyze(()=>setTimeout(makeReport,1500)),500); }
+  }, 40);
+}
+
+render();
+</script>
+</body>
+</html>
